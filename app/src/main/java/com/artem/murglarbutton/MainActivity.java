@@ -16,6 +16,12 @@ public class MainActivity extends Activity {
                 Uri.parse("package:" + getPackageName())));
         add(root, "2. Дать доступ к уведомлениям",
                 new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+        add(root, "3. Разрешить отслеживание экрана DriveDeck",
+                new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+        TextView note = new TextView(this);
+        note.setText("В специальных возможностях включите «Murglar Button — экран DriveDeck». Кнопка будет показываться только на экране MusicActivity DriveDeck при активной сессии Murglar.");
+        note.setPadding(16, 16, 16, 16);
+        root.addView(note);
         setContentView(root);
     }
     private void add(LinearLayout root, String text, Intent intent) {
