@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">Определяет, открыт ли экран плеера DriveDeck, чтобы показывать кнопку загрузки только там.</string>
+</resources>
