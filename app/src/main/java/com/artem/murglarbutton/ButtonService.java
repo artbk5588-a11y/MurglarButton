@@ -31,10 +31,10 @@ public class ButtonService extends NotificationListenerService {
     @Override public void onListenerDisconnected() { handler.removeCallbacks(tick); hide(); }
     @Override public void onDestroy() { handler.removeCallbacks(tick); hide(); super.onDestroy(); }
 
-    private MediaController find() {
+    private android.media.session.MediaController find() {
         try {
             MediaSessionManager m = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
-            for (MediaController c : m.getActiveSessions(new ComponentName(this, ButtonService.class)))
+            for (android.media.session.MediaController c : m.getActiveSessions(new ComponentName(this, ButtonService.class)))
                 if (c.getPackageName().toLowerCase(Locale.US).contains("murglar")) return c;
         } catch (SecurityException ignored) {}
         return null;
@@ -73,7 +73,7 @@ public class ButtonService extends NotificationListenerService {
 
     // Short press: run Murglar's own download action. Long press: list its actions.
     private void press(boolean list) {
-        MediaController c = find();
+        android.media.session.MediaController c = find();
         PlaybackState s = c == null ? null : c.getPlaybackState();
         if (s == null) { say("Murglar не играет"); return; }
         StringBuilder names = new StringBuilder("Кнопки Murglar:");
