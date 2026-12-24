@@ -15,13 +15,20 @@ public class ButtonService extends NotificationListenerService {
     private WindowManager wm;
     private Button button;
     private WindowManager.LayoutParams lp;
+    private String screen = "";
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
-            if (find() != null) show(); else hide();
+            screen = ScreenTrackerService.getCurrentClass();
+            if (find() != null && driveDeckOnScreen()) show(); else hide();
             handler.postDelayed(this, 2000);
         }
     };
+
+    private boolean driveDeckOnScreen() {
+        return "ru.drivedeck.launcher".equals(ScreenTrackerService.getCurrentPackage())
+                && screen.endsWith("MusicActivity");
+    }
 
     @Override public void onListenerConnected() {
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
@@ -71,8 +78,9 @@ public class ButtonService extends NotificationListenerService {
         if (button != null) { wm.removeView(button); button = null; }
     }
 
-    // Short press: run Murglar's own download action. Long press: list its actions.
+    // Short press: run Murglar's download action. Long press: show screen and available actions.
     private void press(boolean list) {
+        if (list) say("Экран: " + (screen.isEmpty() ? "не определён" : screen));
         android.media.session.MediaController c = find();
         PlaybackState s = c == null ? null : c.getPlaybackState();
         if (s == null) { say("Murglar не играет"); return; }
