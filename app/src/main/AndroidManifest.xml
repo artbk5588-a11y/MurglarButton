@@ -8,5 +8,13 @@
         android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
       <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
     </service>
+    <service android:name=".ScreenTrackerService"
+        android:label="Murglar Button — экран DriveDeck"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        android:exported="true">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice"
+          android:resource="@xml/accessibility_service_config"/>
+    </service>
   </application>
 </manifest>
