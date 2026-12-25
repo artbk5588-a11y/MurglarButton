@@ -20,14 +20,15 @@ public class ButtonService extends NotificationListenerService {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             screen = ScreenTrackerService.getCurrentClass();
-            if (find() != null && driveDeckOnScreen()) show(); else hide();
+            // Diagnostic phase: show on any DriveDeck screen. Do not gate
+            // visibility on a Murglar session or an assumed Activity name.
+            if (driveDeckPackageOnScreen()) show(); else hide();
             handler.postDelayed(this, 2000);
         }
     };
 
-    private boolean driveDeckOnScreen() {
-        return "ru.drivedeck.launcher".equals(ScreenTrackerService.getCurrentPackage())
-                && screen.endsWith("MusicActivity");
+    private boolean driveDeckPackageOnScreen() {
+        return "ru.drivedeck.launcher".equals(ScreenTrackerService.getCurrentPackage());
     }
 
     @Override public void onListenerConnected() {
